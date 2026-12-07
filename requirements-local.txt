@@ -1,0 +1,10 @@
+# Libraries needed on the HOST only when running WITHOUT Docker (SANDBOX_MODE=local)
+# or the offline demo. In Docker mode these live inside the sandbox image.
+pandas>=2.0,<3
+numpy
+scipy
+scikit-learn>=1.2
+xgboost>=2.0
+matplotlib>=3.7
+seaborn>=0.13
+joblib>=1.3

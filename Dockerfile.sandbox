@@ -1,0 +1,12 @@
+# Image used to execute the LLM-generated code (no network is attached at run time).
+#   docker build -f Dockerfile.sandbox -t ads-sandbox:latest .
+FROM python:3.11-slim
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends libgomp1 \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN pip install --no-cache-dir \
+    "pandas>=2.2,<3" numpy scipy scikit-learn xgboost matplotlib seaborn joblib
+
+WORKDIR /work
